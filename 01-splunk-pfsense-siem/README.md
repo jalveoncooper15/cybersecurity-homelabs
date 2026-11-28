@@ -49,11 +49,8 @@ sourcetype=syslog process=filterlog "block"
 
 ---
 
-## Troubleshooting & Lessons Learned
-* **Resource & OS Bottleneck Diagnosis:** Initial deployment inside a Kali Linux VM hit repeated `splunkweb` startup hangs on port `8000` (`127.0.0.1:8065` connection refused). Using `free -h`, `ss -tulpn`, and `splunkd.log`, I identified a 2 GB RAM allocation causing heavy swap thrashing alongside rolling-release compatibility issues with Splunk's Python 3.13 appserver.
-* **Architectural Pivot:** Upgraded VM resources, tested containerized deployment via Docker (resolving NTP clock skew that triggered Docker Hub token expirations), and ultimately deployed Splunk natively on the Windows host bridged over a VirtualBox Host-Only subnet (`192.168.56.0/24`) for zero virtualization overhead and instant search performance.
-* **Timezone Alignment:** Observed UTC timestamps in raw pfSense syslog payloads versus local EST indexing in Splunk, highlighting the importance of NTP and timezone standardization across SIEM log sources.
----
+
+
 
 ## Active SIEM Alerting & Attack Simulation
 
@@ -91,3 +88,12 @@ sourcetype=syslog "Failed password"
 Confirmed both scheduled detection rules fired with **High** severity in **Activity → Triggered Alerts** and verified that 5-minute throttling prevented duplicate alert fatigue during active attack bursts.
 
 ![Splunk Triggered Alerts Queue](07-splunk-triggered-alerts.png)
+
+---
+
+## Troubleshooting & Lessons Learned
+* **Resource & OS Bottleneck Diagnosis:** Initial deployment inside a Kali Linux VM hit repeated `splunkweb` startup hangs on port `8000` (`127.0.0.1:8065` connection refused). Using `free -h`, `ss -tulpn`, and `splunkd.log`, I identified a 2 GB RAM allocation causing heavy swap thrashing alongside rolling-release compatibility issues with Splunk's Python 3.13 appserver.
+* **Architectural Pivot:** Upgraded VM resources, tested containerized deployment via Docker (resolving NTP clock skew that triggered Docker Hub token expirations), and ultimately deployed Splunk natively on the Windows host bridged over a VirtualBox Host-Only subnet (`192.168.56.0/24`) for zero virtualization overhead and instant search performance.
+* **Timezone Alignment:** Observed UTC timestamps in raw pfSense syslog payloads versus local EST indexing in Splunk, highlighting the importance of NTP and timezone standardization across SIEM log sources.
+*  **ICMP Filtering During Port Scans (`nmap -Pn`):** Initial `nmap` scans against pfSense returned `0 hosts up` because `em0` dropped ICMP host-discovery probes. Adding `-Pn` bypassed ping discovery and forced all 100 TCP port probes through pfSense so `filterlog` block events reached Splunk.
+* **Linux `rsyslog` Configuration & Service Reload:** Confirmed that `rsyslog` only loads drop-in rules ending in `.conf` (`/etc/rsyslog.d/99-splunk.conf`) and requires a `systemctl restart rsyslog` before forwarding `auth,authpriv.*` SSH failure logs to Splunk over UDP 514.
