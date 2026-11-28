@@ -13,7 +13,7 @@ This repository documents my hands-on defensive, networking, and offensive secur
 
 | # | Lab Project | Focus Area | Key Tools & Technologies |
 | :--- | :--- | :--- | :--- |
-| 01 | [Splunk Enterprise & pfSense SIEM](./01-splunk-pfsense-siem) | SIEM & Log Analysis | Splunk Enterprise 10.6.1.1, pfSense CE, Syslog (UDP 514), SPL, Windows Firewall |
+| 01 | [Splunk Enterprise SIEM & pfSense Alerting](./01-splunk-pfsense-siem) | SIEM, Log Analysis & Alerting | Splunk Enterprise 10.6.1.1, pfSense CE, Ubuntu `rsyslog`, Syslog (UDP 514), SPL, Nmap |
 | 02 | [pfSense Firewall & VLAN Segmentation](./02-pfsense-vlan-segmentation) | Network Defense | pfSense CE, VirtualBox, VLAN Isolation (LAN-Net / Students VLAN) |
 | 03 | [WireGuard VPN & Packet Analysis](./03-wireguard-vpn-packet-analysis) | Cryptographic Tunneling | WireGuard (UDP 51820), Ubuntu Server, Kali Linux, `tcpdump`, `iptables`, `sysctl` |
 | 04 | [Burp Suite Web App Security Walkthrough](./04-burp-suite-dvwa) | Web App Security | Burp Suite (Decoder, Comparer, JWT Editor, Logger++), DVWA |
