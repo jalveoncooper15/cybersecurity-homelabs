@@ -18,3 +18,4 @@ This repository documents my hands-on defensive, networking, and offensive secur
 | 03 | [WireGuard VPN & Packet Analysis](./03-wireguard-vpn-packet-analysis) | Cryptographic Tunneling | WireGuard (UDP 51820), Ubuntu Server, Kali Linux, `tcpdump`, `iptables`, `sysctl` |
 | 04 | [Burp Suite Web App Security Walkthrough](./04-burp-suite-dvwa) | Web App Security | Burp Suite (Decoder, Comparer, JWT Editor, Logger++), DVWA |
 | 05 | [Metasploit SSH Assessment](./05-metasploit-ssh-assessment) | Penetration Testing | Metasploit Framework, Kali Linux, Ubuntu Server, SSH Enumeration, Meterpreter |
+| 06 | [Phishing Email Analysis (SOC L1 Report)](./06-phishing-email-analysis) | Phishing Triage, OSINT & Threat Hunting | Kali Linux, CLI Forensics (`grep`, `sha256sum`, `base64`), VirusTotal, AbuseIPDB, Splunk SPL, MITRE ATT&CK |
