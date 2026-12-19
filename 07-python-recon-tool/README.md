@@ -21,7 +21,7 @@
 
 ## Script Flow
 
-![Script Flow Diagram](script_flow_diagram.png)
+![Script Flow Diagram](script_flow_diagram.webp)
 
 ---
 
